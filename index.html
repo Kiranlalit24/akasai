@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>HeartCraft — Happy Birthday!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&family=Pacifico&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-pink-1: #ffeef5;
+    --bg-pink-2: #ffe1ee;
+    --bg-pink-3: #ffd4e7;
+    --card-bg: rgba(255, 250, 252, 0.94);
+    --card-border: rgba(255, 182, 213, 0.65);
+    --ink-dark: #4c2337;
+    --ink-soft: #855269;
+    --rose-1: #ff5d9e;
+    --rose-2: #ff3887;
+    --rose-glow: rgba(255, 77, 148, 0.36);
+    --mint: #57d6a6;
+    --gold: #ffbe3d;
+    --shadow-soft: 0 18px 45px rgba(186, 68, 122, 0.16), 0 4px 14px rgba(186, 68, 122, 0.08);
+    --shadow-btn: 0 8px 20px rgba(255, 56, 135, 0.32);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: 'Nunito', sans-serif;
+    color: var(--ink-dark);
+    background:
+      radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(255, 215, 234, 0.9) 0%, transparent 50%),
+      radial-gradient(circle at 50% 90%, rgba(255, 198, 224, 0.75) 0%, transparent 55%),
+      linear-gradient(155deg, var(--bg-pink-1) 0%, var(--bg-pink-2) 52%, var(--bg-pink-3) 100%);
+    overflow-x: hidden;
+    user-select: none;
+  }
+
+  /* Ambient floating hearts background */
+  .ambient-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .floating-heart {
+    position: absolute;
+    bottom: -40px;
+    color: rgba(255, 93, 158, 0.24);
+    animation: riseHeart linear infinite;
+    filter: drop-shadow(0 2px 4px rgba(255, 93, 158, 0.12));
+  }
+
+  @keyframes riseHeart {
+    0% {
+      transform: translateY(0) translateX(0) rotate(-8deg) scale(0.85);
+      opacity: 0;
+    }
+    12% {
+      opacity: 0.9;
+    }
+    50% {
+      transform: translateY(-50vh) translateX(18px) rotate(10deg) scale(1);
+    }
+    88% {
+      opacity: 0.85;
+    }
+    100% {
+      transform: translateY(-108vh) translateX(-14px) rotate(-6deg) scale(0.95);
+      opacity: 0;
+    }
+  }
+
+  /* Top Brand & Controls */
+  .top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    pointer-events: none;
+  }
+
+  .brand-pill {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(255, 173, 207, 0.7);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--rose-2);
+    box-shadow: 0 6px 16px rgba(214, 82, 138, 0.12);
+  }
+
+  .top-actions {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(255, 173, 207, 0.75);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--ink-dark);
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(214, 82, 138, 0.12);
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.2s ease;
+  }
+
+  .icon-btn:hover {
+    transform: translateY(-1px);
+    background: #fff;
+  }
+
+  .icon-btn:active {
+    transform: scale(0.96);
+  }
+
+  .icon-btn.playing {
+    background: #fff0f7;
+    border-color: var(--rose-1);
+    color: var(--rose-2);
+  }
+
+  /* Equalizer bars animation */
+  .eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+    width: 12px;
+  }
+
+  .eq-bars span {
+    display: block;
+    width: 2.5px;
+    height: 4px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: height 0.2s ease;
+  }
+
+  .icon-btn.playing .eq-bars span:nth-child(1) {
+    animation: eqPulse 0.7s ease-in-out infinite alternate;
+  }
+  .icon-btn.playing .eq-bars span:nth-child(2) {
+    animation: eqPulse 0.5s ease-in-out 0.2s infinite alternate;
+  }
+  .icon-btn.playing .eq-bars span:nth-child(3) {
+    animation: eqPulse 0.65s ease-in-out 0.35s infinite alternate;
+  }
+
+  @keyframes eqPulse {
+    0% { height: 3px; }
+    100% { height: 12px; }
+  }
+
+  /* Main App Container */
+  .app-shell {
+    position: relative;
+    z-index: 5;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 68px 16px 32px;
+  }
+
+  /* Progress Dots */
+  .progress-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: rgba(255, 93, 158, 0.24);
+    transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+    border: none;
+    padding: 0;
+  }
+
+  .dot.active {
+    width: 24px;
+    background: linear-gradient(90deg, var(--rose-1), var(--rose-2));
+    box-shadow: 0 3px 10px var(--rose-glow);
+  }
+
+  .dot.done {
+    background: rgba(255, 93, 158, 0.62);
+  }
+
+  /* Stage Card */
+  .stage-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    border: 2px solid var(--card-border);
+    border-radius: 30px;
+    padding: 24px 20px 28px;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden;
+    animation: cardEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes cardEnter {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .stage {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .stage.active {
+    display: flex;
+  }
+
+  /* Bunting Banner */
+  .bunting-wrap {
+    width: 100%;
+    max-width: 360px;
+    margin: -8px auto 6px;
+  }
+
+  /* Typography */
+  .title-main {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.55rem, 6.2vw, 2rem);
+    line-height: 1.18;
+    margin: 6px 0 8px;
+    color: var(--ink-dark);
+  }
+
+  .title-script {
+    font-family: 'Pacifico', cursive;
+    font-weight: 400;
+    font-size: clamp(1.65rem, 6.5vw, 2.15rem);
+    line-height: 1.25;
+    margin: 4px 0 8px;
+    color: var(--rose-2);
+    text-shadow: 0 3px 12px rgba(255, 77, 148, 0.16);
+  }
+
+  .subtitle {
+    margin: 0 0 18px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+
+  /* Primary & Secondary Buttons */
+  .btn-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    position: relative;
+    min-height: 54px;
+    width: 100%;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--rose-1), var(--rose-2));
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 13px 28px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    box-shadow: var(--shadow-btn);
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 11px 24px rgba(255, 56, 135, 0.4);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.96);
+  }
+
+  .btn-no {
+    background: #fff;
+    color: var(--ink-soft);
+    border: 2px solid #f2bfd5;
+    border-radius: 999px;
+    padding: 11px 22px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 0.98rem;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(186, 68, 122, 0.1);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease;
+    position: relative;
+    z-index: 12;
+  }
+
+  .dodge-tooltip {
+    margin-top: 10px;
+    min-height: 22px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--rose-2);
+    transition: opacity 0.2s ease;
+  }
+
+  /* Bear animations */
+  .bear-pair {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    margin: 4px 0 10px;
+  }
+
+  .bear-bounce-left {
+    animation: bearBobLeft 2.4s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+
+  .bear-bounce-right {
+    animation: bearBobRight 2.4s ease-in-out 0.35s infinite;
+    transform-origin: bottom center;
+  }
+
+  @keyframes bearBobLeft {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-7px) rotate(2deg); }
+  }
+
+  @keyframes bearBobRight {
+    0%, 100% { transform: translateY(0) rotate(2deg); }
+    50% { transform: translateY(-7px) rotate(-2deg); }
+  }
+
+  /* Stage 2: Balloons */
+  .balloon-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff0f6;
+    border: 1.5px solid #ffc2dc;
+    color: var(--rose-2);
+    font-weight: 800;
+    font-size: 0.86rem;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .balloon-arena {
+    width: 100%;
+    min-height: 255px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 16px;
+    place-items: center;
+    padding: 8px 6px 14px;
+    position: relative;
+  }
+
+  .balloon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    animation: balloonFloat 2.8s ease-in-out infinite;
+    transition: transform 0.2s ease, opacity 0.25s ease;
+  }
+
+  .balloon-item:nth-child(2) { animation-delay: 0.4s; }
+  .balloon-item:nth-child(3) { animation-delay: 0.8s; }
+  .balloon-item:nth-child(4) { animation-delay: 1.2s; }
+
+  @keyframes balloonFloat {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-8px) rotate(2.5deg); }
+  }
+
+  .balloon-item:hover {
+    transform: scale(1.07);
+  }
+
+  .balloon-item.popped {
+    pointer-events: none;
+    animation: popScale 0.28s ease forwards;
+  }
+
+  @keyframes popScale {
+    0% { transform: scale(1); opacity: 1; }
+    60% { transform: scale(1.32); opacity: 0.6; }
+    100% { transform: scale(0.2); opacity: 0; }
+  }
+
+  .balloon-word-reveal {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--rose-2);
+    background: rgba(255, 255, 255, 0.75);
+    border: 1.5px dashed #ff85b8;
+    border-radius: 18px;
+    padding: 8px;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+  }
+
+  .balloon-word-reveal.shown {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .special-banner {
+    margin-top: 6px;
+    margin-bottom: 14px;
+    padding: 10px 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff0f7, #ffe3f0);
+    border: 2px solid #ff9ec7;
+    font-family: 'Pacifico', cursive;
+    font-size: 1.35rem;
+    color: var(--rose-2);
+    display: none;
+    animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .special-banner.visible {
+    display: block;
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.75); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Stage 3: Cake & Candle */
+  .cake-stage-box {
+    position: relative;
+    width: 240px;
+    height: 225px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 4px auto 14px;
+    cursor: pointer;
+  }
+
+  .flame-group {
+    transform-origin: 120px 62px;
+    animation: flameFlicker 0.35s ease-in-out infinite alternate;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .flame-group.extinguished {
+    opacity: 0;
+    transform: scale(0.1) translateY(8px);
+    animation: none;
+  }
+
+  @keyframes flameFlicker {
+    0% { transform: scaleX(0.94) scaleY(1.04) rotate(-2deg); }
+    100% { transform: scaleX(1.05) scaleY(0.96) rotate(2.5deg); }
+  }
+
+  .smoke-puff {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .smoke-puff.active {
+    opacity: 1;
+    animation: smokeRise 1.6s ease-out forwards;
+  }
+
+  @keyframes smokeRise {
+    0% {
+      opacity: 0.85;
+      transform: translateY(0) scale(0.6);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-42px) translateX(10px) scale(1.45);
+    }
+  }
+
+  /* Stage 4: Rose Bouquet & Compliment Badges */
+  .bouquet-orbit {
+    position: relative;
+    width: 100%;
+    max-width: 370px;
+    height: 295px;
+    margin: 4px auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bouquet-center {
+    position: relative;
+    z-index: 3;
+    animation: gentleSway 3.2s ease-in-out infinite;
+    cursor: pointer;
+  }
+
+  @keyframes gentleSway {
+    0%, 100% { transform: rotate(-2deg) translateY(0); }
+    50% { transform: rotate(2deg) translateY(-5px); }
+  }
+
+  .compliment-badge {
+    position: absolute;
+    z-index: 5;
+    background: #ffffff;
+    border: 2px solid #ff9ec7;
+    color: var(--ink-dark);
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 6px 11px;
+    border-radius: 999px;
+    box-shadow: 0 6px 14px rgba(214, 72, 130, 0.16);
+    cursor: pointer;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .compliment-badge:hover {
+    transform: scale(1.08);
+  }
+
+  .compliment-badge.loved {
+    background: linear-gradient(135deg, var(--rose-1), var(--rose-2));
+    color: #fff;
+    border-color: transparent;
+    transform: scale(1.06);
+  }
+
+  .pos-tl { top: 8px; left: 4px; }
+  .pos-tr { top: 8px; right: 4px; }
+  .pos-ml { top: 47%; left: -4px; transform: translateY(-50%); }
+  .pos-mr { top: 47%; right: -4px; transform: translateY(-50%); }
+  .pos-bl { bottom: 10px; left: 10px; }
+  .pos-br { bottom: 10px; right: 10px; }
+
+  .pos-ml:hover { transform: translateY(-50%) scale(1.08); }
+  .pos-mr:hover { transform: translateY(-50%) scale(1.08); }
+  .pos-ml.loved { transform: translateY(-50%) scale(1.06); }
+  .pos-mr.loved { transform: translateY(-50%) scale(1.06); }
+
+  /* Stage 5: Envelope & Letter */
+  .envelope-box {
+    width: 220px;
+    height: 150px;
+    margin: 8px auto 16px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .envelope-box:hover {
+    transform: scale(1.04) translateY(-3px);
+  }
+
+  .envelope-box.hidden {
+    display: none;
+  }
+
+  .letter-sheet {
+    display: none;
+    width: 100%;
+    background: #fffdfd;
+    border: 2px solid #ffc4de;
+    border-radius: 22px;
+    padding: 18px 18px 16px;
+    margin: 4px 0 16px;
+    text-align: left;
+    box-shadow: 0 10px 24px rgba(196, 72, 126, 0.12);
+    position: relative;
+    animation: letterUnfold 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .letter-sheet.open {
+    display: block;
+  }
+
+  @keyframes letterUnfold {
+    from { opacity: 0; transform: translateY(14px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .letter-header {
+    font-family: 'Pacifico', cursive;
+    color: var(--rose-2);
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+  }
+
+  .letter-lines {
+    font-size: 0.95rem;
+    line-height: 1.58;
+    font-weight: 600;
+    color: var(--ink-dark);
+    min-height: 112px;
+    white-space: pre-line;
+  }
+
+  .letter-sticker-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed #ffd1e6;
+  }
+
+  /* Stage 6: Heart Gift Box */
+  .gift-box-wrap {
+    margin: 6px auto 14px;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .gift-box-wrap:hover {
+    transform: scale(1.05);
+  }
+
+  .pulse-heart-icon {
+    animation: heartBeat 1.15s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.18); }
+    45% { transform: scale(0.96); }
+    65% { transform: scale(1.12); }
+  }
+
+  /* Stage 7: Finale Card */
+  .finale-badge {
+    display: inline-block;
+    background: #fff0f7;
+    color: var(--rose-2);
+    border: 1.5px solid #ffb8d6;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .finale-note {
+    background: #fff7fb;
+    border: 1.5px dashed #ffaad0;
+    border-radius: 18px;
+    padding: 12px 14px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin: 10px 0 16px;
+    line-height: 1.45;
+  }
+
+  .heart-reply-counter {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--rose-2);
+    min-height: 22px;
+  }
+
+  /* Confetti & Burst Layer */
+  .burst-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 45;
+    overflow: hidden;
+  }
+
+  .burst-piece {
+    position: absolute;
+    font-size: 1.25rem;
+    animation: burstFly 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes burstFly {
+    0% {
+      opacity: 1;
+      transform: translate(0, 0) scale(0.6) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot));
+    }
+  }
+
+  /* Personalize Modal Drawer */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(65, 22, 42, 0.42);
+    backdrop-filter: blur(5px);
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 400px;
+    background: #fff;
+    border-radius: 26px;
+    padding: 22px 20px;
+    box-shadow: 0 22px 50px rgba(80, 18, 48, 0.25);
+    border: 2px solid #ffc2dc;
+    animation: cardEnter 0.25s ease;
+  }
+
+  .modal-card h3 {
+    margin: 0 0 4px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.3rem;
+    color: var(--ink-dark);
+  }
+
+  .modal-card p {
+    margin: 0 0 14px;
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+  }
+
+  .field-group {
+    margin-bottom: 12px;
+    text-align: left;
+  }
+
+  .field-group label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+    color: var(--ink-dark);
+  }
+
+  .field-group input,
+  .field-group textarea {
+    width: 100%;
+    border: 1.8px solid #f5bed6;
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink-dark);
+    background: #fff9fc;
+    outline: none;
+  }
+
+  .field-group input:focus,
+  .field-group textarea:focus {
+    border-color: var(--rose-1);
+    background: #fff;
+  }
+
+  .field-group textarea {
+    min-height: 98px;
+    resize: vertical;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .btn-ghost {
+    background: #f8e8ef;
+    color: var(--ink-soft);
+    border: none;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  @media (max-width: 380px) {
+    .stage-card {
+      padding: 20px 14px 24px;
+      border-radius: 24px;
+    }
+    .compliment-badge {
+      font-size: 0.72rem;
+      padding: 5px 9px;
+    }
+    .bouquet-orbit {
+      height: 280px;
+    }
+    .icon-btn {
+      padding: 6px 10px;
+      font-size: 0.76rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient-bg" id="ambientBg"></div>
+<div class="burst-layer" id="burstLayer"></div>
+
+<header class="top-bar">
+  <div class="brand-pill">
+    <span>💗</span>
+    <span>HeartCraft</span>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="musicToggleBtn" type="button" title="Play / Pause Music Box Melody">
+      <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span id="musicLabel">Music</span>
+    </button>
+    <button class="icon-btn" id="soundToggleBtn" type="button" title="Toggle Sound Effects">
+      <span id="soundIcon">🔊</span>
+      <span id="soundLabel">SFX</span>
+    </button>
+    <button class="icon-btn" id="personalizeBtn" type="button" title="Customize Name & Letter">
+      <span>✏️</span>
+      <span>Edit</span>
+    </button>
+  </div>
+</header>
+
+<main class="app-shell">
+  <div class="progress-dots" id="progressDots" aria-label="Stage progress"></div>
+
+  <section class="stage-card" id="stageCard">
+
+    <!-- STAGE 1: GREETING & PLAYFUL QUESTION -->
+    <div class="stage active" data-stage="0">
+      <div class="bunting-wrap">
+        <svg viewBox="0 0 360 56" width="100%" height="56" aria-hidden="true">
+          <path d="M 6 8 Q 180 42 354 8" fill="none" stroke="#e58ab0" stroke-width="2.5" stroke-linecap="round" />
+          <polygon points="24,14 44,16 33,42" fill="#ff7eb3" />
+          <polygon points="56,20 76,22 65,48" fill="#ffd166" />
+          <polygon points="88,24 108,26 97,51" fill="#7bdff2" />
+          <polygon points="120,27 140,28 130,53" fill="#b892ff" />
+          <polygon points="152,29 172,29 162,54" fill="#ff7eb3" />
+          <polygon points="184,29 204,29 194,54" fill="#70e0b0" />
+          <polygon points="216,28 236,27 226,53" fill="#ffd166" />
+          <polygon points="248,26 268,24 258,51" fill="#ff7eb3" />
+          <polygon points="280,22 300,20 290,48" fill="#7bdff2" />
+          <polygon points="312,17 332,14 322,42" fill="#b892ff" />
+        </svg>
+      </div>
+
+      <div class="bear-pair">
+        <!-- Brown Chibi Bear with Party Hat -->
+        <svg class="bear-bounce-left" width="128" height="136" viewBox="0 0 130 138" aria-label="Cute brown bear">
+          <polygon points="65,4 46,34 84,34" fill="#ff5d9e" stroke="#5c2c16" stroke-width="2.5" stroke-linejoin="round" />
+          <circle cx="65" cy="4" r="5" fill="#ffd166" stroke="#5c2c16" stroke-width="2" />
+          <line x1="53" y1="22" x2="77" y2="22" stroke="#ffd166" stroke-width="3" />
+          <circle cx="34" cy="44" r="14" fill="#9c5a34" stroke="#5c2c16" stroke-width="2.5" />
+          <circle cx="34" cy="44" r="7" fill="#d99b72" />
+          <circle cx="96" cy="44" r="14" fill="#9c5a34" stroke="#5c2c16" stroke-width="2.5" />
+          <circle cx="96" cy="44" r="7" fill="#d99b72" />
+          <ellipse cx="65" cy="108" rx="28" ry="24" fill="#9c5a34" stroke="#5c2c16" stroke-width="2.5" />
+          <ellipse cx="65" cy="110" rx="16" ry="14" fill="#e6b38a" />
+          <ellipse cx="65" cy="64" rx="36" ry="31" fill="#9c5a34" stroke="#5c2c16" stroke-width="2.5" />
+          <ellipse cx="65" cy="72" rx="15" ry="11" fill="#f3cfa8" />
+          <circle cx="51" cy="60" r="4.2" fill="#2d160c" />
+          <circle cx="49.7" cy="58.6" r="1.4" fill="#fff" />
+          <circle cx="79" cy="60" r="4.2" fill="#2d160c" />
+          <circle cx="77.7" cy="58.6" r="1.4" fill="#fff" />
+          <ellipse cx="43" cy="69" rx="5.5" ry="3.5" fill="#ff8ab8" opacity="0.65" />
+          <ellipse cx="87" cy="69" rx="5.5" ry="3.5" fill="#ff8ab8" opacity="0.65" />
+          <ellipse cx="65" cy="68" rx="4.5" ry="3.2" fill="#3d1e10" />
+          <path d="M 59 74 Q 65 80 71 74" fill="none" stroke="#3d1e10" stroke-width="2.4" stroke-linecap="round" />
+          <ellipse cx="34" cy="102" rx="10" ry="7" transform="rotate(-22 34 102)" fill="#9c5a34" stroke="#5c2c16" stroke-width="2.4" />
+          <ellipse cx="96" cy="102" rx="10" ry="7" transform="rotate(22 96 102)" fill="#9c5a34" stroke="#5c2c16" stroke-width="2.4" />
+          <ellipse cx="46" cy="130" rx="12" ry="7" fill="#854927" stroke="#5c2c16" stroke-width="2.4" />
+          <ellipse cx="84" cy="130" rx="12" ry="7" fill="#854927" stroke="#5c2c16" stroke-width="2.4" />
+        </svg>
+
+        <!-- White Chibi Bear with Crown & Heart -->
+        <svg class="bear-bounce-right" width="128" height="136" viewBox="0 0 130 138" aria-label="Cute white bear">
+          <polygon points="52,26 56,12 65,21 74,12 78,26" fill="#ffd166" stroke="#8a5a3c" stroke-width="2.2" stroke-linejoin="round" />
+          <circle cx="34" cy="46" r="13.5" fill="#fff8fa" stroke="#8a5a3c" stroke-width="2.5" />
+          <circle cx="34" cy="46" r="7" fill="#ffc2dc" />
+          <circle cx="96" cy="46" r="13.5" fill="#fff8fa" stroke="#8a5a3c" stroke-width="2.5" />
+          <circle cx="96" cy="46" r="7" fill="#ffc2dc" />
+          <ellipse cx="65" cy="108" rx="27" ry="23" fill="#fff8fa" stroke="#8a5a3c" stroke-width="2.5" />
+          <ellipse cx="65" cy="65" rx="35" ry="30" fill="#fff8fa" stroke="#8a5a3c" stroke-width="2.5" />
+          <ellipse cx="65" cy="73" rx="14" ry="10" fill="#ffe6f0" />
+          <circle cx="51" cy="61" r="4" fill="#3a222b" />
+          <circle cx="49.7" cy="59.6" r="1.3" fill="#fff" />
+          <circle cx="79" cy="61" r="4" fill="#3a222b" />
+          <circle cx="77.7" cy="59.6" r="1.3" fill="#fff" />
+          <ellipse cx="43" cy="70" rx="5.5" ry="3.5" fill="#ff8ab8" opacity="0.7" />
+          <ellipse cx="87" cy="70" rx="5.5" ry="3.5" fill="#ff8ab8" opacity="0.7" />
+          <ellipse cx="65" cy="69" rx="4.2" ry="3" fill="#5e3746" />
+          <path d="M 59.5 75 Q 65 80.5 70.5 75" fill="none" stroke="#5e3746" stroke-width="2.3" stroke-linecap="round" />
+          <path d="M 65 112 C 65 112 49 102 49 92 C 49 87 54 84 59 87 C 62 89 64 91 65 93 C 66 91 68 89 71 87 C 76 84 81 87 81 92 C 81 102 65 112 65 112 Z" fill="#ff4d94" stroke="#b81d5c" stroke-width="2" />
+          <ellipse cx="47" cy="130" rx="11.5" ry="6.8" fill="#fff0f6" stroke="#8a5a3c" stroke-width="2.4" />
+          <ellipse cx="83" cy="130" rx="11.5" ry="6.8" fill="#fff0f6" stroke="#8a5a3c" stroke-width="2.4" />
+        </svg>
+      </div>
+
+      <h1 class="title-main">Happy Birthday, <span class="recipient-name">Sai</span>!</h1>
+      <p class="subtitle">I crafted a tiny surprise just for you. Ready to open it?</p>
+
+      <div class="btn-row" id="stage1BtnRow">
+        <button class="btn-primary" id="yesBtn" type="button">Yes! Show Me 💖</button>
+        <button class="btn-no" id="noBtn" type="button">No</button>
+      </div>
+      <div class="dodge-tooltip" id="dodgeTooltip"></div>
+    </div>
+
+    <!-- STAGE 2: POP ALL 4 BALLOONS -->
+    <div class="stage" data-stage="1">
+      <div class="balloon-counter">
+        <span>🎈</span>
+        <span>Popped: <strong id="popCount">0</strong> / 4</span>
+      </div>
+      <h2 class="title-main">Pop All 4 Balloons!</h2>
+      <p class="subtitle">Tap each balloon to uncover a secret birthday word ✨</p>
+
+      <div class="balloon-arena" id="balloonArena">
+        <div class="balloon-item" data-index="0" data-word="You">
+          <div class="balloon-word-reveal">You</div>
+          <svg width="84" height="114" viewBox="0 0 84 114">
+            <path d="M 42 74 Q 36 92 44 110" fill="none" stroke="#e38ab2" stroke-width="2.2" stroke-linecap="round" />
+            <polygon points="38,72 46,72 42,66" fill="#ff6ca8" />
+            <ellipse cx="42" cy="36" rx="31" ry="35" fill="#ff7eb3" stroke="#d94885" stroke-width="2.2" />
+            <ellipse cx="30" cy="22" rx="7" ry="12" transform="rotate(-22 30 22)" fill="#fff" opacity="0.45" />
+          </svg>
+        </div>
+
+        <div class="balloon-item" data-index="1" data-word="Are">
+          <div class="balloon-word-reveal">Are</div>
+          <svg width="84" height="114" viewBox="0 0 84 114">
+            <path d="M 42 74 Q 48 92 40 110" fill="none" stroke="#e0a84b" stroke-width="2.2" stroke-linecap="round" />
+            <polygon points="38,72 46,72 42,66" fill="#f7b944" />
+            <ellipse cx="42" cy="36" rx="31" ry="35" fill="#ffd166" stroke="#d49424" stroke-width="2.2" />
+            <ellipse cx="30" cy="22" rx="7" ry="12" transform="rotate(-22 30 22)" fill="#fff" opacity="0.5" />
+          </svg>
+        </div>
+
+        <div class="balloon-item" data-index="2" data-word="So">
+          <div class="balloon-word-reveal">So</div>
+          <svg width="84" height="114" viewBox="0 0 84 114">
+            <path d="M 42 74 Q 35 92 43 110" fill="none" stroke="#53a8bd" stroke-width="2.2" stroke-linecap="round" />
+            <polygon points="38,72 46,72 42,66" fill="#63c7de" />
+            <ellipse cx="42" cy="36" rx="31" ry="35" fill="#8ce3f7" stroke="#3c9cb3" stroke-width="2.2" />
+            <ellipse cx="30" cy="22" rx="7" ry="12" transform="rotate(-22 30 22)" fill="#fff" opacity="0.48" />
+          </svg>
+        </div>
+
+        <div class="balloon-item" data-index="3" data-word="Special!">
+          <div class="balloon-word-reveal">Special!</div>
+          <svg width="84" height="114" viewBox="0 0 84 114">
+            <path d="M 42 74 Q 48 92 41 110" fill="none" stroke="#8d68d4" stroke-width="2.2" stroke-linecap="round" />
+            <polygon points="38,72 46,72 42,66" fill="#a882f5" />
+            <ellipse cx="42" cy="36" rx="31" ry="35" fill="#c7adff" stroke="#7c55cc" stroke-width="2.2" />
+            <ellipse cx="30" cy="22" rx="7" ry="12" transform="rotate(-22 30 22)" fill="#fff" opacity="0.48" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="special-banner" id="specialBanner">✨ You are so Special! ✨</div>
+      <button class="btn-primary" id="toStage3Btn" type="button" style="display:none;">Next: Make a Wish 🎂</button>
+    </div>
+
+    <!-- STAGE 3: BLOW THE CANDLE -->
+    <div class="stage" data-stage="2">
+      <h2 class="title-main">Make a Wish &amp; Blow the Candle</h2>
+      <p class="subtitle" id="candleSubtitle">Close your eyes, make a wish, then tap the button or flame to blow it out!</p>
+
+      <div class="cake-stage-box" id="cakeTapTarget" title="Tap to blow out the candle">
+        <svg width="230" height="215" viewBox="0 0 230 215">
+          <ellipse cx="115" cy="186" rx="88" ry="14" fill="#ffd9ea" stroke="#e58ab0" stroke-width="2.4" />
+          <rect x="42" y="130" width="146" height="52" rx="18" fill="#ff9ec7" stroke="#c94a82" stroke-width="2.5" />
+          <path d="M 42 145 Q 54 160 66 145 Q 78 164 90 145 Q 102 158 115 145 Q 128 164 140 145 Q 152 158 164 145 Q 176 162 188 145 L 188 136 L 42 136 Z" fill="#fff7fb" />
+          <rect x="64" y="88" width="102" height="44" rx="15" fill="#ffc4de" stroke="#c94a82" stroke-width="2.5" />
+          <path d="M 64 100 Q 76 113 88 100 Q 100 116 115 100 Q 130 113 142 100 Q 154 115 166 100 L 166 93 L 64 93 Z" fill="#ffffff" />
+          <circle cx="75" cy="166" r="3.5" fill="#ffd166" />
+          <circle cx="115" cy="171" r="3.5" fill="#7bdff2" />
+          <circle cx="155" cy="165" r="3.5" fill="#fff" />
+          <circle cx="92" cy="120" r="3" fill="#ff5d9e" />
+          <circle cx="138" cy="119" r="3" fill="#ffd166" />
+
+          <rect x="108" y="54" width="14" height="35" rx="5" fill="#fff3b0" stroke="#c97a16" stroke-width="2.2" />
+          <line x1="109" y1="64" x2="121" y2="68" stroke="#ff5d9e" stroke-width="2.5" />
+          <line x1="109" y1="74" x2="121" y2="78" stroke="#ff5d9e" stroke-width="2.5" />
+
+          <path class="smoke-puff" id="smoke1" d="M 115 48 Q 108 38 116 28" fill="none" stroke="#b8a8b2" stroke-width="3" stroke-linecap="round" />
+          <path class="smoke-puff" id="smoke2" d="M 118 44 Q 126 32 119 20" fill="none" stroke="#cfc2ca" stroke-width="2.5" stroke-linecap="round" />
+
+          <g class="flame-group" id="candleFlame">
+            <path d="M 115 22 C 125 34 127 46 115 52 C 103 46 105 34 115 22 Z" fill="#ff9f1c" stroke="#e85d04" stroke-width="2" />
+            <path d="M 115 31 C 120 38 121 44 115 48 C 109 44 110 38 115 31 Z" fill="#fff3b0" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-primary" id="blowCandleBtn" type="button">💨 Blow Out Candle</button>
+        <button class="btn-primary" id="toStage4Btn" type="button" style="display:none;">Next: Your Bouquet 🌹</button>
+      </div>
+    </div>
+
+    <!-- STAGE 4: ROSE BOUQUET & 6 COMPLIMENT BADGES -->
+    <div class="stage" data-stage="3">
+      <h2 class="title-main">A Bouquet For You</h2>
+      <p class="subtitle">Tap all 6 floating badges to collect every reason you shine 🌸</p>
+
+      <div class="bouquet-orbit">
+        <button class="compliment-badge pos-tl" data-badge="0" type="button">✨ Radiant Soul</button>
+        <button class="compliment-badge pos-tr" data-badge="1" type="button">💖 Kindest Heart</button>
+        <button class="compliment-badge pos-ml" data-badge="2" type="button">🌟 Brightest Smile</button>
+        <button class="compliment-badge pos-mr" data-badge="3" type="button">🦋 Pure Magic</button>
+        <button class="compliment-badge pos-bl" data-badge="4" type="button">🌷 Sweetest Vibe</button>
+        <button class="compliment-badge pos-br" data-badge="5" type="button">🎀 One of a Kind</button>
+
+        <div class="bouquet-center" id="bouquetCenter">
+          <svg width="144" height="156" viewBox="0 0 144 156" aria-label="Rose bouquet">
+            <ellipse cx="42" cy="78" rx="18" ry="8" transform="rotate(-35 42 78)" fill="#58b878" stroke="#2d7546" stroke-width="2" />
+            <ellipse cx="102" cy="78" rx="18" ry="8" transform="rotate(35 102 78)" fill="#58b878" stroke="#2d7546" stroke-width="2" />
+            <ellipse cx="72" cy="86" rx="16" ry="8" fill="#68c988" stroke="#2d7546" stroke-width="2" />
+
+            <circle cx="48" cy="54" r="17" fill="#e62e6b" stroke="#99123f" stroke-width="2.2" />
+            <path d="M 41 53 Q 48 45 55 53 Q 48 61 41 53" fill="none" stroke="#ff99bb" stroke-width="2" />
+
+            <circle cx="96" cy="54" r="17" fill="#e62e6b" stroke="#99123f" stroke-width="2.2" />
+            <path d="M 89 53 Q 96 45 103 53 Q 96 61 89 53" fill="none" stroke="#ff99bb" stroke-width="2" />
+
+            <circle cx="72" cy="40" r="19" fill="#ff3b7f" stroke="#99123f" stroke-width="2.2" />
+            <path d="M 64 39 Q 72 30 80 39 Q 72 48 64 39" fill="none" stroke="#ffb3cd" stroke-width="2.2" />
+
+            <circle cx="56" cy="72" r="16" fill="#f23574" stroke="#99123f" stroke-width="2.2" />
+            <path d="M 50 71 Q 56 64 62 71 Q 56 78 50 71" fill="none" stroke="#ffb3cd" stroke-width="1.8" />
+
+            <circle cx="88" cy="72" r="16" fill="#f23574" stroke="#99123f" stroke-width="2.2" />
+            <path d="M 82 71 Q 88 64 94 71 Q 88 78 82 71" fill="none" stroke="#ffb3cd" stroke-width="1.8" />
+
+            <polygon points="34,84 110,84 86,144 58,144" fill="#ffe0ed" stroke="#c95b8a" stroke-width="2.3" stroke-linejoin="round" />
+            <polygon points="46,84 98,84 72,134" fill="#fff7fa" opacity="0.75" />
+            <circle cx="72" cy="96" r="6" fill="#ff4d94" stroke="#99123f" stroke-width="2" />
+            <path d="M 66 96 L 54 88 L 56 102 Z" fill="#ff6ca8" stroke="#99123f" stroke-width="1.8" />
+            <path d="M 78 96 L 90 88 L 88 102 Z" fill="#ff6ca8" stroke="#99123f" stroke-width="1.8" />
+          </svg>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="toStage5Btn" type="button">Next: Heart Letter 💌</button>
+    </div>
+
+    <!-- STAGE 5: WAX-SEALED ENVELOPE & LETTER -->
+    <div class="stage" data-stage="4">
+      <h2 class="title-main">A Message From My Heart</h2>
+      <p class="subtitle" id="envelopeHint">Tap the wax seal to open your birthday letter</p>
+
+      <div class="envelope-box" id="envelopeBox" title="Tap to open letter">
+        <svg width="220" height="150" viewBox="0 0 220 150">
+          <rect x="12" y="24" width="196" height="114" rx="16" fill="#fff5f9" stroke="#e37aa8" stroke-width="2.5" />
+          <polygon points="12,138 110,74 208,138" fill="#ffe3ef" stroke="#e37aa8" stroke-width="2.2" stroke-linejoin="round" />
+          <polygon points="12,24 98,82 12,138" fill="#ffecf4" stroke="#e37aa8" stroke-width="2" stroke-linejoin="round" />
+          <polygon points="208,24 122,82 208,138" fill="#ffecf4" stroke="#e37aa8" stroke-width="2" stroke-linejoin="round" />
+          <polygon points="12,24 110,92 208,24" fill="#ffd1e5" stroke="#e37aa8" stroke-width="2.4" stroke-linejoin="round" />
+          <circle cx="110" cy="88" r="21" fill="#ff3b7f" stroke="#a61648" stroke-width="2.4" />
+          <path d="M 110 97 C 110 97 99 90 99 84 C 99 80.5 102.5 78.5 106 80.5 C 108 81.8 109.3 83.4 110 85 C 110.7 83.4 112 81.8 114 80.5 C 117.5 78.5 121 80.5 121 84 C 121 90 110 97 110 97 Z" fill="#fff5f9" />
+        </svg>
+      </div>
+
+      <div class="letter-sheet" id="letterSheet">
+        <div class="letter-header">Dear <span class="recipient-name">Sai</span>,</div>
+        <div class="letter-lines" id="letterTypedText"></div>
+        <div class="letter-sticker-row">
+          <span style="font-size:0.84rem; font-weight:800; color:var(--rose-2);">With endless smiles &amp; warm wishes 💗</span>
+          <span style="font-size:1.35rem;">🧸🎂🌸</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="toStage6Btn" type="button" style="display:none;">One Last Thing... 🎁</button>
+    </div>
+
+    <!-- STAGE 6: ONE LAST THING (PULSING HEART GIFT BOX) -->
+    <div class="stage" data-stage="5">
+      <h2 class="title-main">One Last Thing...</h2>
+      <p class="subtitle">Tap the heart gift box for your final birthday surprise!</p>
+
+      <div class="gift-box-wrap" id="giftBoxBtn" title="Open final surprise">
+        <svg width="176" height="176" viewBox="0 0 176 176">
+          <circle cx="58" cy="48" r="14" fill="#9c5a34" stroke="#5c2c16" stroke-width="2.4" />
+          <circle cx="118" cy="48" r="14" fill="#9c5a34" stroke="#5c2c16" stroke-width="2.4" />
+          <ellipse cx="88" cy="64" rx="34" ry="28" fill="#9c5a34" stroke="#5c2c16" stroke-width="2.5" />
+          <circle cx="75" cy="60" r="3.8" fill="#2d160c" />
+          <circle cx="101" cy="60" r="3.8" fill="#2d160c" />
+          <ellipse cx="88" cy="68" rx="4" ry="2.8" fill="#3d1e10" />
+
+          <rect x="34" y="88" width="108" height="72" rx="14" fill="#ff7eb3" stroke="#b82967" stroke-width="2.5" />
+          <rect x="26" y="72" width="124" height="22" rx="9" fill="#ff5299" stroke="#b82967" stroke-width="2.5" />
+          <rect x="81" y="72" width="14" height="88" fill="#ffd166" stroke="#b82967" stroke-width="2" />
+
+          <g class="pulse-heart-icon">
+            <path d="M 88 54 C 88 54 66 40 66 26 C 66 19.5 71.5 16 77.5 19 C 82 21.2 85.5 24.8 88 28.5 C 90.5 24.8 94 21.2 98.5 19 C 104.5 16 110 19.5 110 26 C 110 40 88 54 88 54 Z" fill="#ff2e7e" stroke="#9e0e45" stroke-width="2.3" />
+          </g>
+        </svg>
+      </div>
+
+      <button class="btn-primary" id="toStage7Btn" type="button">Unwrap Finale ✨</button>
+    </div>
+
+    <!-- STAGE 7: FINALE CELEBRATION CARD -->
+    <div class="stage" data-stage="6">
+      <span class="finale-badge">🎂 Birthday Finale</span>
+
+      <div class="bear-pair" style="margin-bottom:4px;">
+        <svg class="bear-bounce-left" width="112" height="118" viewBox="0 0 130 138">
+          <polygon points="65,4 46,34 84,34" fill="#ff5d9e" stroke="#5c2c16" stroke-width="2.5" />
+          <circle cx="65" cy="4" r="5" fill="#ffd166" />
+          <circle cx="34" cy="44" r="14" fill="#9c5a34" stroke="#5c2c16" stroke-width="2.5" />
+          <circle cx="96" cy="44" r="14" fill="#9c5a34" stroke="#5c2c16" stroke-width="2.5" />
+          <ellipse cx="65" cy="108" rx="28" ry="24" fill="#9c5a34" stroke="#5c2c16" stroke-width="2.5" />
+          <ellipse cx="65" cy="64" rx="36" ry="31" fill="#9c5a34" stroke="#5c2c16" stroke-width="2.5" />
+          <ellipse cx="65" cy="72" rx="15" ry="11" fill="#f3cfa8" />
+          <circle cx="51" cy="60" r="4.2" fill="#2d160c" />
+          <circle cx="79" cy="60" r="4.2" fill="#2d160c" />
+          <ellipse cx="43" cy="69" rx="5.5" ry="3.5" fill="#ff8ab8" opacity="0.7" />
+          <ellipse cx="87" cy="69" rx="5.5" ry="3.5" fill="#ff8ab8" opacity="0.7" />
+          <ellipse cx="65" cy="68" rx="4.5" ry="3.2" fill="#3d1e10" />
+          <path d="M 59 74 Q 65 80 71 74" fill="none" stroke="#3d1e10" stroke-width="2.4" stroke-linecap="round" />
+        </svg>
+
+        <svg class="bear-bounce-right" width="112" height="118" viewBox="0 0 130 138">
+          <polygon points="52,26 56,12 65,21 74,12 78,26" fill="#ffd166" stroke="#8a5a3c" stroke-width="2.2" />
+          <circle cx="34" cy="46" r="13.5" fill="#fff8fa" stroke="#8a5a3c" stroke-width="2.5" />
+          <circle cx="96" cy="46" r="13.5" fill="#fff8fa" stroke="#8a5a3c" stroke-width="2.5" />
+          <ellipse cx="65" cy="108" rx="27" ry="23" fill="#fff8fa" stroke="#8a5a3c" stroke-width="2.5" />
+          <ellipse cx="65" cy="65" rx="35" ry="30" fill="#fff8fa" stroke="#8a5a3c" stroke-width="2.5" />
+          <ellipse cx="65" cy="73" rx="14" ry="10" fill="#ffe6f0" />
+          <circle cx="51" cy="61" r="4" fill="#3a222b" />
+          <circle cx="79" cy="61" r="4" fill="#3a222b" />
+          <ellipse cx="43" cy="70" rx="5.5" ry="3.5" fill="#ff8ab8" opacity="0.75" />
+          <ellipse cx="87" cy="70" rx="5.5" ry="3.5" fill="#ff8ab8" opacity="0.75" />
+          <ellipse cx="65" cy="69" rx="4.2" ry="3" fill="#5e3746" />
+          <path d="M 59.5 75 Q 65 80.5 70.5 75" fill="none" stroke="#5e3746" stroke-width="2.3" stroke-linecap="round" />
+          <path d="M 65 112 C 65 112 49 102 49 92 C 49 87 54 84 59 87 C 62 89 64 91 65 93 C 66 91 68 89 71 87 C 76 84 81 87 81 92 C 81 102 65 112 65 112 Z" fill="#ff4d94" stroke="#b81d5c" stroke-width="2" />
+        </svg>
+      </div>
+
+      <div class="title-script">Happy Birthday, <span class="recipient-name">Sai</span>!</div>
+      <div class="finale-note">
+        May this new year bring you endless laughter, cozy moments, big dreams coming true, and hearts full of warmth every single day. 🎉💖
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-primary" id="sendHeartBtn" type="button">Send a Heart Back 💌</button>
+        <button class="btn-ghost" id="replayBtn" type="button">↺ Replay</button>
+      </div>
+      <div class="heart-reply-counter" id="heartReplyStatus"></div>
+    </div>
+
+  </section>
+</main>
+
+<!-- Personalize Modal -->
+<div class="modal-backdrop" id="personalizeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <h3 id="modalTitle">✏️ Personalize Birthday Wish</h3>
+    <p>Update the recipient's name and custom letter lines.</p>
+
+    <div class="field-group">
+      <label for="inputName">Recipient Name</label>
+      <input type="text" id="inputName" maxlength="32" placeholder="e.g. Sai" />
+    </div>
+
+    <div class="field-group">
+      <label for="inputLetter">Birthday Letter Message</label>
+      <textarea id="inputLetter" placeholder="Write your birthday message..."></textarea>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-ghost" id="closeModalBtn" type="button">Cancel</button>
+      <button class="btn-primary" id="savePersonalizeBtn" type="button" style="padding:10px 20px; font-size:0.95rem;">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const TOTAL_STAGES = 7;
+    let currentStage = 0;
+    let sfxEnabled = true;
+    let musicPlaying = false;
+    let audioCtx = null;
+    let bgmTimer = null;
+    let melodyStep = 0;
+
+    let recipientName = "Sai";
+    let customLetter =
+      "Happy Birthday to someone truly special!\n" +
+      "Every moment feels a little brighter with your kindness and energy.\n" +
+      "Wishing you a year filled with joy, peace, and every happiness you deserve.";
+
+    let poppedBalloons = new Set();
+    let candleBlown = false;
+    let lovedBadges = new Set();
+    let letterOpened = false;
+    let letterTypingTimer = null;
+    let heartsSentCount = 0;
+
+    const dodgeMessages = [
+      "Nice try! That button is shy 🙈",
+      "Oops, skipped right past No! 💕",
+      "No isn't on the menu today 🎂",
+      "Try the pink button instead ✨",
+      "It keeps dodging! Tap Yes 💖"
+    ];
+    let dodgeIndex = 0;
+
+    // Web Audio API Synthesizer (Music Box BGM + Cute Sound Effects)
+    function ensureAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    // Happy Birthday Music Box Melody in F Major (freq in Hz, duration in beats)
+    const BIRTHDAY_MELODY = [
+      { f: 261.63, d: 0.75, bass: 174.61 }, // C4 (F3)
+      { f: 261.63, d: 0.25 },               // C4
+      { f: 293.66, d: 1.0,  bass: 174.61 }, // D4 (F3)
+      { f: 261.63, d: 1.0,  bass: 220.00 }, // C4 (A3)
+      { f: 349.23, d: 1.0,  bass: 261.63 }, // F4 (C4)
+      { f: 329.63, d: 2.0,  bass: 130.81 }, // E4 (C3)
+
+      { f: 261.63, d: 0.75, bass: 130.81 }, // C4 (C3)
+      { f: 261.63, d: 0.25 },               // C4
+      { f: 293.66, d: 1.0,  bass: 196.00 }, // D4 (G3)
+      { f: 261.63, d: 1.0,  bass: 261.63 }, // C4 (C4)
+      { f: 392.00, d: 1.0,  bass: 293.66 }, // G4 (D4)
+      { f: 349.23, d: 2.0,  bass: 174.61 }, // F4 (F3)
+
+      { f: 261.63, d: 0.75, bass: 174.61 }, // C4 (F3)
+      { f: 261.63, d: 0.25 },               // C4
+      { f: 523.25, d: 1.0,  bass: 220.00 }, // C5 (A3)
+      { f: 440.00, d: 1.0,  bass: 261.63 }, // A4 (C4)
+      { f: 349.23, d: 1.0,  bass: 233.08 }, // F4 (Bb3)
+      { f: 329.63, d: 1.0,  bass: 293.66 }, // E4 (D4)
+      { f: 293.66, d: 2.0,  bass: 233.08 }, // D4 (Bb3)
+
+      { f: 466.16, d: 0.75, bass: 233.08 }, // Bb4 (Bb3)
+      { f: 466.16, d: 0.25 },               // Bb4
+      { f: 440.00, d: 1.0,  bass: 174.61 }, // A4 (F3)
+      { f: 349.23, d: 1.0,  bass: 220.00 }, // F4 (A3)
+      { f: 392.00, d: 1.0,  bass: 130.81 }, // G4 (C3)
+      { f: 349.23, d: 2.4,  bass: 174.61 }  // F4 (F3)
+    ];
+
+    function playMusicBoxNote(freq, durSec, bassFreq) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      // Bell-like music box primary tone + octave shimmer
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc1.type = "sine";
+      osc2.type = "triangle";
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      const subGain = ctx.createGain();
+      subGain.gain.setValueAtTime(0.22, now);
+      osc2.connect(subGain);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.085, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.45, durSec * 1.15));
+
+      osc1.connect(gain);
+      subGain.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + Math.max(0.5, durSec * 1.2));
+      osc2.stop(now + Math.max(0.5, durSec * 1.2));
+
+      // Warm soft accompaniment bass note
+      if (bassFreq) {
+        const bassOsc = ctx.createOscillator();
+        const bassGain = ctx.createGain();
+        bassOsc.type = "sine";
+        bassOsc.frequency.setValueAtTime(bassFreq, now);
+        bassGain.gain.setValueAtTime(0.0001, now);
+        bassGain.gain.exponentialRampToValueAtTime(0.042, now + 0.03);
+        bassGain.gain.exponentialRampToValueAtTime(0.0001, now + durSec * 1.3);
+        bassOsc.connect(bassGain);
+        bassGain.connect(ctx.destination);
+        bassOsc.start(now);
+        bassOsc.stop(now + durSec * 1.35);
+      }
+    }
+
+    function scheduleNextNote() {
+      if (!musicPlaying) return;
+      const beatMs = 430;
+      const item = BIRTHDAY_MELODY[melodyStep % BIRTHDAY_MELODY.length];
+      const durSec = (item.d * beatMs) / 1000;
+      playMusicBoxNote(item.f, durSec, item.bass);
+      melodyStep++;
+      bgmTimer = setTimeout(scheduleNextNote, item.d * beatMs);
+    }
+
+    const musicToggleBtn = document.getElementById("musicToggleBtn");
+    const musicLabel = document.getElementById("musicLabel");
+
+    function startMusic() {
+      if (musicPlaying) return;
+      ensureAudio();
+      musicPlaying = true;
+      musicToggleBtn.classList.add("playing");
+      musicLabel.textContent = "Playing";
+      scheduleNextNote();
+    }
+
+    function stopMusic() {
+      musicPlaying = false;
+      if (bgmTimer) clearTimeout(bgmTimer);
+      musicToggleBtn.classList.remove("playing");
+      musicLabel.textContent = "Music";
+    }
+
+    musicToggleBtn.addEventListener("click", () => {
+      if (musicPlaying) {
+        stopMusic();
+      } else {
+        startMusic();
+      }
+    });
+
+    function playTone(freq, duration = 0.14, type = "sine", delay = 0, gainVal = 0.12) {
+      if (!sfxEnabled) return;
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function sfxPop() {
+      playTone(520, 0.08, "triangle", 0, 0.14);
+      playTone(780, 0.11, "sine", 0.04, 0.12);
+    }
+
+    function sfxBlow() {
+      if (!sfxEnabled) return;
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const bufferSize = ctx.sampleRate * 0.35;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.14));
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = 650;
+      const gain = ctx.createGain();
+      gain.gain.value = 0.18;
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start();
+    }
+
+    function sfxChime() {
+      playTone(587.33, 0.18, "sine", 0, 0.11);
+      playTone(783.99, 0.22, "sine", 0.09, 0.11);
+      playTone(1046.5, 0.32, "triangle", 0.18, 0.12);
+    }
+
+    function sfxHeart() {
+      playTone(659.25, 0.14, "sine", 0, 0.12);
+      playTone(880, 0.22, "sine", 0.08, 0.12);
+    }
+
+    // Ambient floating hearts
+    function initAmbientHearts() {
+      const container = document.getElementById("ambientBg");
+      const glyphs = ["💗", "💖", "💕", "✨", "🌸"];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("div");
+        el.className = "floating-heart";
+        el.textContent = glyphs[i % glyphs.length];
+        el.style.left = `${(i * 6.5 + (i % 3) * 2) % 96}%`;
+        el.style.fontSize = `${14 + (i % 4) * 5}px`;
+        const dur = 8 + (i % 6) * 2.2;
+        el.style.animationDuration = `${dur}s`;
+        el.style.animationDelay = `${-(i * 1.4)}s`;
+        container.appendChild(el);
+      }
+    }
+
+    // Confetti / Emoji Burst
+    function spawnBurst(x, y, emojis = ["💖", "🎉", "✨", "🌸", "💝"]) {
+      const layer = document.getElementById("burstLayer");
+      const cx = typeof x === "number" ? x : window.innerWidth / 2;
+      const cy = typeof y === "number" ? y : window.innerHeight / 2;
+
+      for (let i = 0; i < 18; i++) {
+        const piece = document.createElement("div");
+        piece.className = "burst-piece";
+        piece.textContent = emojis[i % emojis.length];
+        piece.style.left = `${cx}px`;
+        piece.style.top = `${cy}px`;
+        const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.3;
+        const dist = 65 + Math.random() * 115;
+        piece.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        piece.style.setProperty("--dy", `${Math.sin(angle) * dist - 25}px`);
+        piece.style.setProperty("--rot", `${(Math.random() - 0.5) * 140}deg`);
+        layer.appendChild(piece);
+        setTimeout(() => piece.remove(), 1200);
+      }
+    }
+
+    // Progress dots & stage switching
+    function renderDots() {
+      const dotsWrap = document.getElementById("progressDots");
+      dotsWrap.innerHTML = "";
+      for (let i = 0; i < TOTAL_STAGES; i++) {
+        const d = document.createElement("button");
+        d.type = "button";
+        d.className = "dot" + (i === currentStage ? " active" : i < currentStage ? " done" : "");
+        d.setAttribute("aria-label", `Go to stage ${i + 1}`);
+        d.addEventListener("click", () => goToStage(i));
+        dotsWrap.appendChild(d);
+      }
+    }
+
+    function goToStage(index) {
+      if (index < 0 || index >= TOTAL_STAGES) return;
+      currentStage = index;
+
+      const stages = document.querySelectorAll(".stage");
+      stages.forEach((st, idx) => {
+        st.classList.toggle("active", idx === index);
+      });
+
+      const card = document.getElementById("stageCard");
+      card.style.animation = "none";
+      void card.offsetWidth;
+      card.style.animation = "cardEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1)";
+
+      renderDots();
+      if (index === 6) {
+        sfxChime();
+        spawnBurst(window.innerWidth / 2, window.innerHeight * 0.42, ["🎉", "💖", "🎂", "✨", "🎈"]);
+      }
+    }
+
+    function applyRecipientName() {
+      document.querySelectorAll(".recipient-name").forEach((el) => {
+        el.textContent = recipientName || "Friend";
+      });
+    }
+
+    // Stage 1: Yes & Dodge No (auto-starts background music on first interaction)
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const dodgeTooltip = document.getElementById("dodgeTooltip");
+
+    yesBtn.addEventListener("click", (e) => {
+      if (!musicPlaying) startMusic();
+      sfxChime();
+      spawnBurst(e.clientX, e.clientY, ["💖", "✨", "🎈", "🌸"]);
+      goToStage(1);
+    });
+
+    function dodgeNoButton(e) {
+      if (e) e.preventDefault();
+      sfxPop();
+      const maxX = 115;
+      const maxY = 55;
+      const rx = (Math.random() * 2 - 1) * maxX;
+      const ry = (Math.random() * 2 - 1) * maxY;
+      noBtn.style.transform = `translate(${rx}px, ${ry}px) rotate(${(Math.random() - 0.5) * 14}deg)`;
+      dodgeTooltip.textContent = dodgeMessages[dodgeIndex % dodgeMessages.length];
+      dodgeIndex++;
+    }
+
+    noBtn.addEventListener("mouseenter", dodgeNoButton);
+    noBtn.addEventListener("touchstart", dodgeNoButton, { passive: false });
+    noBtn.addEventListener("click", dodgeNoButton);
+
+    // Stage 2: Pop 4 Balloons
+    const balloonItems = document.querySelectorAll(".balloon-item");
+    const popCountEl = document.getElementById("popCount");
+    const specialBanner = document.getElementById("specialBanner");
+    const toStage3Btn = document.getElementById("toStage3Btn");
+
+    balloonItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        const idx = Number(item.dataset.index);
+        if (poppedBalloons.has(idx)) return;
+        poppedBalloons.add(idx);
+
+        sfxPop();
+        const rect = item.getBoundingClientRect();
+        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, ["🎈", "✨", "💖", "🎊"]);
+
+        item.classList.add("popped");
+        const reveal = item.querySelector(".balloon-word-reveal");
+        if (reveal) {
+          setTimeout(() => reveal.classList.add("shown"), 120);
+        }
+
+        popCountEl.textContent = String(poppedBalloons.size);
+
+        if (poppedBalloons.size === balloonItems.length) {
+          sfxChime();
+          specialBanner.classList.add("visible");
+          toStage3Btn.style.display = "inline-block";
+        }
+      });
+    });
+
+    toStage3Btn.addEventListener("click", () => goToStage(2));
+
+    // Stage 3: Blow Out Candle
+    const blowCandleBtn = document.getElementById("blowCandleBtn");
+    const cakeTapTarget = document.getElementById("cakeTapTarget");
+    const candleFlame = document.getElementById("candleFlame");
+    const smoke1 = document.getElementById("smoke1");
+    const smoke2 = document.getElementById("smoke2");
+    const candleSubtitle = document.getElementById("candleSubtitle");
+    const toStage4Btn = document.getElementById("toStage4Btn");
+
+    function extinguishCandle(clientX, clientY) {
+      if (candleBlown) return;
+      candleBlown = true;
+      sfxBlow();
+      setTimeout(sfxChime, 220);
+
+      candleFlame.classList.add("extinguished");
+      smoke1.classList.add("active");
+      smoke2.classList.add("active");
+
+      candleSubtitle.textContent = "Wish made! Your candle is out and your wish is on its way ✨";
+      blowCandleBtn.style.display = "none";
+      toStage4Btn.style.display = "inline-block";
+
+      const rect = cakeTapTarget.getBoundingClientRect();
+      spawnBurst(
+        clientX || rect.left + rect.width / 2,
+        clientY || rect.top + 45,
+        ["🎂", "✨", "🎉", "💖", "🌟"]
+      );
+    }
+
+    blowCandleBtn.addEventListener("click", (e) => extinguishCandle(e.clientX, e.clientY));
+    cakeTapTarget.addEventListener("click", (e) => extinguishCandle(e.clientX, e.clientY));
+    toStage4Btn.addEventListener("click", () => goToStage(3));
+
+    // Stage 4: Compliment Badges & Bouquet
+    const complimentBadges = document.querySelectorAll(".compliment-badge");
+    const bouquetCenter = document.getElementById("bouquetCenter");
+    const toStage5Btn = document.getElementById("toStage5Btn");
+
+    complimentBadges.forEach((badge) => {
+      badge.addEventListener("click", (e) => {
+        const idx = Number(badge.dataset.badge);
+        lovedBadges.add(idx);
+        badge.classList.add("loved");
+        sfxHeart();
+        spawnBurst(e.clientX, e.clientY, ["🌹", "💖", "✨", "🌸"]);
+      });
+    });
+
+    bouquetCenter.addEventListener("click", (e) => {
+      sfxHeart();
+      spawnBurst(e.clientX, e.clientY, ["🌹", "🌷", "💖", "✨"]);
+    });
+
+    toStage5Btn.addEventListener("click", () => goToStage(4));
+
+    // Stage 5: Envelope & Typewriter Letter
+    const envelopeBox = document.getElementById("envelopeBox");
+    const envelopeHint = document.getElementById("envelopeHint");
+    const letterSheet = document.getElementById("letterSheet");
+    const letterTypedText = document.getElementById("letterTypedText");
+    const toStage6Btn = document.getElementById("toStage6Btn");
+
+    function startTypewriter(text) {
+      if (letterTypingTimer) clearInterval(letterTypingTimer);
+      letterTypedText.textContent = "";
+      let i = 0;
+      letterTypingTimer = setInterval(() => {
+        letterTypedText.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) {
+          clearInterval(letterTypingTimer);
+          toStage6Btn.style.display = "inline-block";
+        }
+      }, 24);
+    }
+
+    envelopeBox.addEventListener("click", (e) => {
+      if (letterOpened) return;
+      letterOpened = true;
+      sfxChime();
+      spawnBurst(e.clientX, e.clientY, ["💌", "💖", "✨", "🌸"]);
+      envelopeBox.classList.add("hidden");
+      envelopeHint.textContent = "Here is your birthday note:";
+      letterSheet.classList.add("open");
+      startTypewriter(customLetter);
+    });
+
+    toStage6Btn.addEventListener("click", () => goToStage(5));
+
+    // Stage 6: Heart Gift Box
+    const giftBoxBtn = document.getElementById("giftBoxBtn");
+    const toStage7Btn = document.getElementById("toStage7Btn");
+
+    function openFinalGift(e) {
+      sfxChime();
+      spawnBurst(
+        e && e.clientX ? e.clientX : window.innerWidth / 2,
+        e && e.clientY ? e.clientY : window.innerHeight / 2,
+        ["🎁", "💖", "🎉", "✨", "🧸"]
+      );
+      setTimeout(() => goToStage(6), 240);
+    }
+
+    giftBoxBtn.addEventListener("click", openFinalGift);
+    toStage7Btn.addEventListener("click", openFinalGift);
+
+    // Stage 7: Finale Send a Heart Back & Replay
+    const sendHeartBtn = document.getElementById("sendHeartBtn");
+    const heartReplyStatus = document.getElementById("heartReplyStatus");
+    const replayBtn = document.getElementById("replayBtn");
+
+    sendHeartBtn.addEventListener("click", (e) => {
+      heartsSentCount++;
+      sfxHeart();
+      spawnBurst(e.clientX, e.clientY, ["💌", "💖", "💗", "✨", "❤️"]);
+      heartReplyStatus.textContent =
+        heartsSentCount === 1
+          ? "Heart sent back with extra birthday sparkles! 💌✨"
+          : `Sent ${heartsSentCount} hearts back! Keep the celebration going 💖`;
+    });
+
+    replayBtn.addEventListener("click", () => {
+      poppedBalloons.clear();
+      balloonItems.forEach((item) => {
+        item.classList.remove("popped");
+        const rev = item.querySelector(".balloon-word-reveal");
+        if (rev) rev.classList.remove("shown");
+      });
+      popCountEl.textContent = "0";
+      specialBanner.classList.remove("visible");
+      toStage3Btn.style.display = "none";
+
+      candleBlown = false;
+      candleFlame.classList.remove("extinguished");
+      smoke1.classList.remove("active");
+      smoke2.classList.remove("active");
+      candleSubtitle.textContent = "Close your eyes, make a wish, then tap the button or flame to blow it out!";
+      blowCandleBtn.style.display = "inline-block";
+      toStage4Btn.style.display = "none";
+
+      lovedBadges.clear();
+      complimentBadges.forEach((b) => b.classList.remove("loved"));
+
+      if (letterTypingTimer) clearInterval(letterTypingTimer);
+      letterOpened = false;
+      envelopeBox.classList.remove("hidden");
+      envelopeHint.textContent = "Tap the wax seal to open your birthday letter";
+      letterSheet.classList.remove("open");
+      letterTypedText.textContent = "";
+      toStage6Btn.style.display = "none";
+
+      noBtn.style.transform = "";
+      dodgeTooltip.textContent = "";
+      heartReplyStatus.textContent = "";
+      heartsSentCount = 0;
+
+      goToStage(0);
+    });
+
+    // SFX Toggle
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    const soundIcon = document.getElementById("soundIcon");
+    const soundLabel = document.getElementById("soundLabel");
+
+    soundToggleBtn.addEventListener("click", () => {
+      sfxEnabled = !sfxEnabled;
+      soundIcon.textContent = sfxEnabled ? "🔊" : "🔇";
+      soundLabel.textContent = sfxEnabled ? "SFX" : "Muted";
+      if (sfxEnabled) playTone(660, 0.12, "sine", 0, 0.1);
+    });
+
+    // Personalize Modal
+    const personalizeBtn = document.getElementById("personalizeBtn");
+    const personalizeModal = document.getElementById("personalizeModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const savePersonalizeBtn = document.getElementById("savePersonalizeBtn");
+    const inputName = document.getElementById("inputName");
+    const inputLetter = document.getElementById("inputLetter");
+
+    personalizeBtn.addEventListener("click", () => {
+      inputName.value = recipientName;
+      inputLetter.value = customLetter;
+      personalizeModal.classList.add("open");
+    });
+
+    closeModalBtn.addEventListener("click", () => {
+      personalizeModal.classList.remove("open");
+    });
+
+    personalizeModal.addEventListener("click", (e) => {
+      if (e.target === personalizeModal) {
+        personalizeModal.classList.remove("open");
+      }
+    });
+
+    savePersonalizeBtn.addEventListener("click", () => {
+      const nextName = inputName.value.trim();
+      const nextLetter = inputLetter.value.trim();
+      if (nextName) recipientName = nextName;
+      if (nextLetter) customLetter = nextLetter;
+      applyRecipientName();
+      if (letterOpened) {
+        startTypewriter(customLetter);
+      }
+      personalizeModal.classList.remove("open");
+      sfxChime();
+    });
+
+    // Boot
+    initAmbientHearts();
+    renderDots();
+    applyRecipientName();
+  })();
+</script>
+</body>
+</html>
